@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gastos de Campanha dos Deputados Eleitos | Jamildo.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #0a2f5c;
+  --noite: #051428;
+  --noite-card: #091e3a;
+  --noite-card-hover: #0e274a;
+  --laranja: #ff4d15;
+  --laranja2: #ffa05c;
+  --azulvivo: #3d8bff;
+  --verde: #2fd28a;
+  --ambar: #ffbe3d;
+  --verm: #ff5d5d;
+  --roxo: #a855f7;
+  --txt: #eaf1ff;
+  --suave: #92a6c6;
+  --vidro: rgba(255, 255, 255, 0.055);
+  --vidro-forte: rgba(255, 255, 255, 0.09);
+  --borda: rgba(255, 255, 255, 0.12);
+  --borda-fina: rgba(255, 255, 255, 0.07);
+  --disp: 'Bricolage Grotesque', system-ui, sans-serif;
+  --corpo: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--noite);
+  color: var(--txt);
+  font-family: var(--corpo);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* CONTAINER PRINCIPAL RÍGIDO (728px PARA EMBED E IFRAME) */
+.painel-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  max-height: 728px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(800px 400px at 95% -10%, rgba(255, 77, 21, 0.18), transparent 60%),
+              radial-gradient(800px 400px at 5% 100%, rgba(61, 139, 255, 0.15), transparent 60%),
+              linear-gradient(180deg, #07203f 0%, var(--noite) 80%);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* TOPO / HEADER */
+header.topo {
+  padding: 10px 16px 8px;
+  background: rgba(5, 20, 40, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borda);
+  flex-shrink: 0;
+}
+
+.topo-linha1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.marca img {
+  height: 24px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.marca-titulo h1 {
+  font-family: var(--disp);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.marca-titulo h1 span {
+  color: var(--laranja2);
+}
+
+.marca-titulo small {
+  font-size: 0.72rem;
+  color: var(--suave);
+  display: block;
+}
+
+/* CARDS DE MÉTRICAS / KPIS RESUMO */
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.m-card {
+  background: var(--vidro);
+  border: 1px solid var(--borda-fina);
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s;
+}
+
+.m-card:hover { border-color: var(--laranja2); }
+
+.m-card span {
+  font-size: 0.68rem;
+  color: var(--suave);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-card strong {
+  font-family: var(--disp);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-top: 1px;
+}
+
+.m-card small {
+  font-size: 0.66rem;
+  color: var(--laranja2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* BARRA DE CONTROLES E FILTROS */
+.controles-barra {
+  padding: 8px 16px;
+  background: rgba(5, 18, 36, 0.75);
+  border-bottom: 1px solid var(--borda-fina);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.busca-caixa {
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+}
+
+.busca-caixa input {
+  width: 100%;
+  background: var(--vidro);
+  border: 1px solid var(--borda);
+  border-radius: 99px;
+  padding: 6px 12px 6px 32px;
+  font-size: 0.8rem;
+  color: #fff;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.busca-caixa input:focus {
+  border-color: var(--laranja);
+  box-shadow: 0 0 0 3px rgba(255, 77, 21, 0.18);
+}
+
+.busca-caixa::before {
+  content: "🔎";
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+.select-wrap select {
+  background: #0b2444;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  color: var(--txt);
+  outline: none;
+  cursor: pointer;
+}
+
+.select-wrap select:focus { border-color: var(--laranja); }
+
+.view-toggle {
+  display: flex;
+  background: var(--vidro);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.view-btn {
+  border: 0;
+  background: none;
+  padding: 5px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--suave);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.view-btn.ativo {
+  background: var(--laranja);
+  color: #fff;
+}
+
+.contagem-label {
+  font-size: 0.74rem;
+  color: var(--suave);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ÁREA ROLÁVEL PRINCIPAL */
+.conteudo-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 16px;
+  scroll-behavior: smooth;
+}
+
+.conteudo-scroll::-webkit-scrollbar { width: 6px; }
+.conteudo-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+.conteudo-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+.conteudo-scroll::-webkit-scrollbar-thumb:hover { background: var(--laranja); }
+
+/* GRID DE CARDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+}
+
+.dep-card {
+  background: var(--noite-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dep-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 160, 92, 0.4);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+  background: var(--noite-card-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.foto-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--borda);
+  flex-shrink: 0;
+  position: relative;
+  background: linear-gradient(135deg, var(--azul), #051428);
+  display: grid;
+  place-items: center;
+}
+
+.foto-wrapper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.foto-fallback {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  text-align: center;
+}
+
+.dep-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dep-nome {
+  font-family: var(--disp);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.dep-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.badge-partido {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--p-cor, var(--azulvivo));
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.badge-numero {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--suave);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.badge-situacao {
+  font-size: 0.64rem;
+  color: var(--suave);
+}
+
+.card-dinheiro {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--borda-fina);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 2px;
+}
+
+.din-linha1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.din-linha1 span {
+  font-size: 0.7rem;
+  color: var(--suave);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.din-linha1 strong {
+  font-family: var(--disp);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--laranja2);
+}
+
+.trilho-gasto {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  margin: 5px 0;
+  overflow: hidden;
+}
+
+.trilho-gasto i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--azulvivo), var(--laranja));
+  border-radius: 4px;
+}
+
+.din-linha2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--suave);
+}
+
+.din-linha2 b {
+  color: #fff;
+  font-family: var(--mono);
+}
+
+.card-destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.destaque-item {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  color: #cbd5e1;
+  min-width: 0;
+  width: 100%;
+}
+
+.destaque-item span.rotulo {
+  color: var(--suave);
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 68px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.destaque-item span.valor {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+/* MODO TABELA COMPARATIVA */
+.tabela-wrap {
+  display: none;
+  background: var(--noite-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tabela-wrap.visivel { display: block; }
+
+table.tab-comparativa {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+table.tab-comparativa th {
+  background: rgba(5, 18, 36, 0.9);
+  padding: 8px 12px;
+  color: var(--suave);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+table.tab-comparativa td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borda-fina);
+}
+
+table.tab-comparativa tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.td-dep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.td-dep img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* GAVETA LATERAL DO DEPUTADO */
+.backdrop-gaveta {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 50;
+}
+
+.backdrop-gaveta.ativo { opacity: 1; pointer-events: auto; }
+
+aside.gaveta-detalhe {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(420px, 100%);
+  background: linear-gradient(180deg, #0c2a50, #061830);
+  border-left: 1px solid var(--borda);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+aside.gaveta-detalhe.ativo { transform: translateX(0); }
+
+.gav-header {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borda);
+  background: rgba(5, 18, 36, 0.5);
+}
+
+.gav-header h3 {
+  font-family: var(--disp);
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.btn-fechar {
+  background: var(--vidro);
+  border: 0;
+  color: var(--suave);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-fechar:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+.gav-corpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gav-perfil {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.gav-foto {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--laranja);
+  flex-shrink: 0;
+  position: relative;
+}
+.gav-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+.gav-metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.gav-box {
+  background: var(--vidro);
+  border: 1px solid var(--borda-fina);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.gav-box span { font-size: 0.68rem; color: var(--suave); text-transform: uppercase; }
+.gav-box strong { display: block; font-family: var(--disp); font-size: 1.05rem; color: #fff; margin-top: 2px; }
+
+.gav-secao-titulo {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--suave);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.gav-destaque-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--borda-fina);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* RESPONSIVIDADE (MOBILE & TELAS PEQUENAS) */
+@media (max-width: 768px) {
+  .metricas-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .controles-barra { gap: 6px; }
+  .contagem-label { display: none; }
+  .topo-linha1 { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="painel-container">
+  <!-- TOPO COM MARCA E KPIS -->
+  <header class="topo">
+    <div class="topo-linha1">
+      <a class="marca" href="https://jamildo.com" target="_blank">
+        <img src="https://jamildo.com/media/uploads/logojamildo.png" alt="Jamildo.com" onerror="this.outerHTML='<b style=&quot;font-family:var(--disp);color:#fff;&quot;>Jamildo<span style=&quot;color:#ff4d15&quot;>.com</span></b>'">
+        <div class="marca-titulo">
+          <h1>Gastos de Campanha dos <span>Deputados Eleitos</span></h1>
+          <small>Eleições ALEPE 2026 · Prestação de contas oficial dos 49 parlamentares</small>
+        </div>
+      </a>
+    </div>
+
+    <!-- 4 KPIS GLOBAIS -->
+    <div class="metricas-grid">
+      <div class="m-card">
+        <span>Total Declarado</span>
+        <strong id="kpi-total">R$ 33,67 mi</strong>
+        <small>49 eleitos somados</small>
+      </div>
+      <div class="m-card">
+        <span>Gasto Médio</span>
+        <strong id="kpi-media">R$ 687,1 mil</strong>
+        <small>por deputado eleito</small>
+      </div>
+      <div class="m-card">
+        <span>Maior Despesa</span>
+        <strong id="kpi-maior" style="color:var(--laranja2)">R$ 1,27 mi</strong>
+        <small>Kaio Maniçoba (PP)</small>
+      </div>
+      <div class="m-card">
+        <span>Mais Econômico</span>
+        <strong id="kpi-menor" style="color:var(--verde)">R$ 38,1 mil</strong>
+        <small>Emerson Freitas (MDB)</small>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE FILTROS & CONTROLES -->
+  <div class="controles-barra">
+    <div class="busca-caixa">
+      <input type="search" id="filtro-busca" placeholder="Buscar por nome ou número..." autocomplete="off">
+    </div>
+
+    <div class="select-wrap">
+      <select id="filtro-partido">
+        <option value="">Todos os partidos</option>
+      </select>
+    </div>
+
+    <div class="select-wrap">
+      <select id="filtro-faixa">
+        <option value="">Todas as faixas</option>
+        <option value="1M">Acima de R$ 1 Milhão</option>
+        <option value="500K-1M">R$ 500 mil a R$ 1 milhão</option>
+        <option value="ATE500K">Até R$ 500 mil</option>
+      </select>
+    </div>
+
+    <div class="select-wrap">
+      <select id="ordenacao">
+        <option value="despesa-desc">Maior gasto total</option>
+        <option value="despesa-asc">Mais econômicos</option>
+        <option value="custo-desc">Voto mais caro (R$/voto)</option>
+        <option value="custo-asc">Voto mais barato (R$/voto)</option>
+        <option value="votos-desc">Mais votados</option>
+        <option value="nome-asc">Nome (A-Z)</option>
+      </select>
+    </div>
+
+    <div class="view-toggle">
+      <button class="view-btn ativo" id="btn-view-cards" onclick="mudarVisao('cards')">🗂️ Cards</button>
+      <button class="view-btn" id="btn-view-tabela" onclick="mudarVisao('tabela')">📊 Tabela</button>
+    </div>
+
+    <span class="contagem-label" id="label-contagem">49 deputados</span>
+  </div>
+
+  <!-- ÁREA DE ROLAGEM PRINCIPAL (CARDS E TABELA) -->
+  <main class="conteudo-scroll" id="scroll-principal">
+    <!-- Grade de Cards -->
+    <div class="cards-grid" id="cards-grid"></div>
+
+    <!-- Tabela Comparativa -->
+    <div class="tabela-wrap" id="tabela-wrap">
+      <table class="tab-comparativa">
+        <thead>
+          <tr>
+            <th>Deputado</th>
+            <th>Partido</th>
+            <th>Votos</th>
+            <th>Total Gasto</th>
+            <th>R$ / Voto</th>
+            <th>Maior Despesa</th>
+            <th>Principal Doador</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-corpo"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- GAVETA LATERAL DE DETALHES -->
+  <div class="backdrop-gaveta" id="backdrop" onclick="fecharGaveta()"></div>
+  <aside class="gaveta-detalhe" id="gaveta">
+    <div class="gav-header">
+      <h3>Raio-X de Campanha</h3>
+      <button class="btn-fechar" onclick="fecharGaveta()">✕</button>
+    </div>
+    <div class="gav-corpo" id="gaveta-conteudo"></div>
+  </aside>
+</div>
+
+<script>
+/* DADOS EMBUTIDOS 100% AUTOCONTIDOS */
+const DADOS = [
+  {"nome": "ABIMAEL SANTOS", "partido": "PL", "votos": 50404, "numero": "22622", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_abimael_santos.jpg", "despesas": 769484.0, "custo_voto": 15.266328069200856, "maior_despesa": "R$ 276.526,00 materiais impressos", "maior_doador": "Direção Nacional - PL R$ 420.000"},
+  {"nome": "ADALTO SANTOS", "partido": "PP", "votos": 51540, "numero": "11000", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_adalto_santos.jpg", "despesas": 1081134.83, "custo_voto": 20.976616798603027, "maior_despesa": "Atividades de militância e mobilização de rua R$ 753.000,00", "maior_doador": "Direção Nacional - PP 600.000"},
+  {"nome": "AGLAILSON VICTOR", "partido": "PSD", "votos": 63834, "numero": "55444", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_aglailson_victor.jpg", "despesas": 370000.0, "custo_voto": 5.796284274845694, "maior_despesa": "materiais impressos - R$ 164.949,00", "maior_doador": "Direção Nacional - PSD R$ 200.000,00"},
+  {"nome": "ÁLVARO PORTO", "partido": "MDB", "votos": 53473, "numero": "15000", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_alvaro_porto.jpg", "despesas": 844106.1, "custo_voto": 15.785650702223551, "maior_despesa": "materiais impressos R$ 705.610,00", "maior_doador": "Direção Nacional - MDB R$ 350.000,00"},
+  {"nome": "ANDRÉ FERREIRA", "partido": "PL", "votos": 118868, "numero": "22222", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_andre_ferreira.jpg", "despesas": 1049552.44, "custo_voto": 8.829560857421679, "maior_despesa": "militância e mobilização de rua R$ 299.560,00", "maior_doador": "Direção Nacional - PL R$ 1.000.000,00"},
+  {"nome": "ANDRÉA MEDEIROS", "partido": "PSD", "votos": 49263, "numero": "55655", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_andrea_medeiros.jpg", "despesas": 1053924.32, "custo_voto": 21.393831475955586, "maior_despesa": "Cessão ou locação de veículos - R$ 208.050,00", "maior_doador": "GUILHERME ARISTOTELES UCHOA CAVALCANTI PESSOA DE MELO JUNIOR - R$ 400.000,00"},
+  {"nome": "ANTONIO COELHO", "partido": "UNIÃO", "votos": 72372, "numero": "44000", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_antonio_coelho.jpg", "despesas": 1162945.76, "custo_voto": 16.06900127120986, "maior_despesa": "Impulsionamento de Conteúdos - R$ 350.000,00", "maior_doador": "Direção Nacional - UNIÃO R$ 1.163.497,00"},
+  {"nome": "ANTONIO MORAES", "partido": "PSD", "votos": 67808, "numero": "55100", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_antonio_moraes.jpg", "despesas": 576717.43, "custo_voto": 8.505153226757904, "maior_despesa": "adesivos R$ 138.165,28", "maior_doador": "Direção Nacional - PSD R$ 200.000,00"},
+  {"nome": "BATISTA CABRAL", "partido": "PSB", "votos": 73907, "numero": "40640", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_batista_cabral.jpg", "despesas": 592342.53, "custo_voto": 8.014699906639425, "maior_despesa": "militância e mobilização de rua R$ 224.667,00", "maior_doador": "JOAO BATISTA CABRAL DA ROCHA R$ 115.500,00"},
+  {"nome": "BRENO ARAÚJO", "partido": "PT", "votos": 47722, "numero": "13333", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_breno_araujo.jpg", "despesas": 381514.75, "custo_voto": 7.994525585683752, "maior_despesa": "materiais impressos -R$ 169.735,25", "maior_doador": "Direção Nacional - PT R$ 127.200,00"},
+  {"nome": "BRUNO MARQUES", "partido": "PSB", "votos": 67376, "numero": "40111", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_bruno_marques.jpg", "despesas": 574592.13, "custo_voto": 8.528140435763476, "maior_despesa": "materiais impressos R$ 389.700,00", "maior_doador": "Direção Nacional - PSB R$ 400.000,00"},
+  {"nome": "CAYO ALBINO", "partido": "PSB", "votos": 60753, "numero": "40400", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_cayo_albino.jpg", "despesas": 628019.65, "custo_voto": 10.337261532763814, "maior_despesa": "militância e mobilização de rua - R$ 242.275,20", "maior_doador": "FELIPE AUGUSTO LYRA CARRERAS R$ 200.000,00"},
+  {"nome": "CORONEL FEITOSA", "partido": "PL", "votos": 58813, "numero": "22022", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_coronel_feitosa.jpg", "despesas": 918724.62, "custo_voto": 15.621114719534967, "maior_despesa": "Impulsionamento de Conteúdos R$ 365.000,00", "maior_doador": "Direção Nacional - PL R$ 420.000,00"},
+  {"nome": "DANI PORTELA", "partido": "PT", "votos": 146123, "numero": "13000", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_dani_portela.jpg", "despesas": 1093496.73, "custo_voto": 7.4834004913668625, "maior_despesa": "militância e mobilização de rua R$ 287.314,00", "maior_doador": "Direção Nacional - PT R$ 1.015.500,00"},
+  {"nome": "DANNILO GODOY", "partido": "PP", "votos": 57153, "numero": "11234", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_dannilo_godoy.jpg", "despesas": 1244525.8, "custo_voto": 21.77533637797666, "maior_despesa": "adesivos R$ 632.580,00", "maior_doador": "Direção Nacional - PP R$ 300.000,00"},
+  {"nome": "DÉBORA ALMEIDA", "partido": "PSD", "votos": 64748, "numero": "55888", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_debora_almeida.jpg", "despesas": 936612.3, "custo_voto": 14.465501637116203, "maior_despesa": "adesivos - R$ 408.100,00", "maior_doador": "JOSE DE ALMEIDA CORDEIRO R$ 339.500,00"},
+  {"nome": "EMERSON FREITAS", "partido": "MDB", "votos": 49254, "numero": "15001", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_emerson_freitas.jpg", "despesas": 38077.86, "custo_voto": 0.7730917285905713, "maior_despesa": "materiais impressos R$ 14.300,00", "maior_doador": "SELMA DE SOUZA VASCONCELOS R$ 4.000,00"},
+  {"nome": "ERIBERTO FILHO", "partido": "PSB", "votos": 78070, "numero": "40444", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_eriberto_filho.jpg", "despesas": 546492.54, "custo_voto": 7.0000325348917635, "maior_despesa": "materiais impressos R$ 201.032,00", "maior_doador": "Direção Nacional - PSB R$ 300.000,00"},
+  {"nome": "FÁBIO ARAGÃO", "partido": "PSD", "votos": 54768, "numero": "55777", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_fabio_aragao.jpg", "despesas": 351980.37, "custo_voto": 6.426749926964651, "maior_despesa": "Diversas a especificar R$ 135.500,00", "maior_doador": "Direção Nacional - PSD R$ 150.000,00"},
+  {"nome": "FABRIZIO FERRAZ", "partido": "PODE", "votos": 42077, "numero": "20111", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_fabrizio_ferraz.jpg", "despesas": 406846.0, "custo_voto": 9.669082871877747, "maior_despesa": "adesivos R$ 140.765,00", "maior_doador": "Direção Nacional - PODE R$ 330.000,00"},
+  {"nome": "FRANCE HACKER", "partido": "PP", "votos": 60535, "numero": "11789", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_france_hacker.jpg", "despesas": 749084.62, "custo_voto": 12.374405220120593, "maior_despesa": "materiais impressos R$ 230.000,00", "maior_doador": "Direção Nacional - PP R$ 500.000,00"},
+  {"nome": "FRANCISMAR", "partido": "PSB", "votos": 81502, "numero": "40654", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_francismar.jpg", "despesas": 640816.5, "custo_voto": 7.862586194203823, "maior_despesa": "materiais impressos R$ 462.585,00", "maior_doador": "FRANCISMAR MENDES PONTES R$ 127.000,00"},
+  {"nome": "GILSON MACHADO FILHO", "partido": "PODE", "votos": 132322, "numero": "20222", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_gilson_machado_filho.jpg", "despesas": 757510.98, "custo_voto": 5.724754613745258, "maior_despesa": "Impulsionamento de Conteúdos R$ 193.475,00", "maior_doador": "Direção Nacional - PODE R$ 500.000,00"},
+  {"nome": "GLEIDE ÂNGELO", "partido": "PP", "votos": 63687, "numero": "11111", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_gleide_angelo.jpg", "despesas": 1204526.66, "custo_voto": 18.91322797745229, "maior_despesa": "militância e mobilização de rua R$ 418.850,00", "maior_doador": "Direção Nacional - PP R$ 1.200.000,00"},
+  {"nome": "GUSTAVO GOUVEIA", "partido": "PODE", "votos": 88742, "numero": "20200", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_gustavo_gouveia.jpg", "despesas": 821540.55, "custo_voto": 9.257629420116742, "maior_despesa": "transporte ou deslocamento R$ 143.000,00", "maior_doador": "Direção Nacional - PODE R$ 300.000,00"},
+  {"nome": "JANJÃO", "partido": "PSD", "votos": 67479, "numero": "55222", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_janjao.jpg", "despesas": 693171.9, "custo_voto": 10.272408897583099, "maior_despesa": "adesivos R$ 144.553,00", "maior_doador": "Direção Nacional - PSD R$ 100.000,00"},
+  {"nome": "JARBAS FILHO", "partido": "PSD", "votos": 50592, "numero": "55232", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_jarbas_filho.jpg", "despesas": 1072733.77, "custo_voto": 21.203624486084758, "maior_despesa": "materiais impressos R$ 302.067,30", "maior_doador": "Direção Nacional - PSD R$ 1.000.000,00"},
+  {"nome": "JEFERSON TIMÓTEO", "partido": "PODE", "votos": 33968, "numero": "20000", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_jeferson_timoteo.jpg", "despesas": 771947.0, "custo_voto": 22.72571243523316, "maior_despesa": "materiais impressos R$ 262.925,00", "maior_doador": "Direção Nacional - PODE R$ 350.000,00"},
+  {"nome": "JOÃO DE NADEGI", "partido": "PV", "votos": 64476, "numero": "43643", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_joao_de_nadegi.jpg", "despesas": 566698.39, "custo_voto": 8.78929198461443, "maior_despesa": "materiais impressos R$ 385.216,50", "maior_doador": "JOAO VICTOR QUEIROZ DO NASCIMENTO R$ 88.698,40"},
+  {"nome": "JOÃO PAULO COSTA", "partido": "PT", "votos": 54256, "numero": "13444", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_joao_paulo_costa.jpg", "despesas": 259512.5, "custo_voto": 4.78310785866964, "maior_despesa": "materiais impressos R$ 196.895,00", "maior_doador": "Direção Nacional - PT R$ 250.000,00"},
+  {"nome": "JOÃO PAULO DO PT", "partido": "PT", "votos": 77550, "numero": "13113", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_joao_paulo_do_pt.jpg", "despesas": 603408.71, "custo_voto": 7.780898903932946, "maior_despesa": "Despesas com pessoal R$ 165.721,00", "maior_doador": "Direção Nacional - PT R$ 250.000,00"},
+  {"nome": "JOÃOZINHO TENÓRIO", "partido": "PSD", "votos": 73761, "numero": "55555", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_joaozinho_tenorio.jpg", "despesas": 247010.6, "custo_voto": 3.348800178956359, "maior_despesa": "materiais impressos R$ 85.288,00", "maior_doador": "Direção Nacional - PSD R$ 200.000,00"},
+  {"nome": "JOAQUIM LIRA", "partido": "PV", "votos": 50770, "numero": "43555", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_joaquim_lira.jpg", "despesas": 454291.97, "custo_voto": 8.948039590309238, "maior_despesa": "materiais impressos R$ 123.085,10", "maior_doador": "JOAQUIM ELIAS CARNEIRO DE LIRA R$ 120.000,00"},
+  {"nome": "JOBSON ALMEIDA", "partido": "REPUBLICANOS", "votos": 66002, "numero": "10000", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_jobson_almeida.jpg", "despesas": 309892.5, "custo_voto": 4.695198630344535, "maior_despesa": "materiais impressos R$ 212.097,50", "maior_doador": "SILVIO SERAFIM COSTA FILHO R$ 210.000,00"},
+  {"nome": "KAIO MANIÇOBA", "partido": "PP", "votos": 56560, "numero": "11444", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_kaio_manicoba.jpg", "despesas": 1269143.26, "custo_voto": 22.438883663366337, "maior_despesa": "adesivos R$ 555.731,00", "maior_doador": "Direção Nacional - PP R$ 1.270.000,00"},
+  {"nome": "LARA SANTANA", "partido": "PV", "votos": 104652, "numero": "43456", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_lara_santana.jpg", "despesas": 620200.0, "custo_voto": 5.926308145090395, "maior_despesa": "adesivos R$ 231.790,00", "maior_doador": "CARLOS JOSE DE SANTANA R$ 110.000,00"},
+  {"nome": "LUCIANO DUQUE", "partido": "PODE", "votos": 50096, "numero": "20120", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_luciano_duque.jpg", "despesas": 295478.4, "custo_voto": 5.898243372724369, "maior_despesa": "materiais impressos R$ 197.400,90", "maior_doador": "MURILO DUQUE DE GODOY SOUSA R$ 64.000,00"},
+  {"nome": "MARIA ARRAES", "partido": "PSB", "votos": 75888, "numero": "40140", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_maria_arraes.jpg", "despesas": 998871.15, "custo_voto": 13.162438725489866, "maior_despesa": "materiais impressos R$ 314.038,00", "maior_doador": "Direção Nacional - PSB R$ 1.000.000,00"},
+  {"nome": "PASTOR JÚNIOR TÉRCIO", "partido": "PP", "votos": 75534, "numero": "11222", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_pastor_junior_tercio.jpg", "despesas": 1126370.46, "custo_voto": 14.9121009081995, "maior_despesa": "materiais impressos R$ 481.372,00", "maior_doador": "Direção Nacional - PP R$ 392.798,46"},
+  {"nome": "PROFESSORA IVETE CAETANO", "partido": "PT", "votos": 63033, "numero": "13613", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_professora_ivete_caetano.jpg", "despesas": 488133.39, "custo_voto": 7.744092935446497, "maior_despesa": "materiais impressos R$ 293.720,00", "maior_doador": "Direção Nacional - PT R$ 390.814,29"},
+  {"nome": "RENATO ANTUNES", "partido": "NOVO", "votos": 32200, "numero": "30630", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_renato_antunes.jpg", "despesas": 705734.77, "custo_voto": 21.91722888198758, "maior_despesa": "Impulsionamento de Conteúdos R$ 519.000,00", "maior_doador": "Direção Nacional - NOVO R$ 395.000,00"},
+  {"nome": "ROBERTA ARRAES", "partido": "PP", "votos": 46552, "numero": "11511", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_roberta_arraes.jpg", "despesas": 1265800.2, "custo_voto": 27.19109383055508, "maior_despesa": "adesivos R$ 244.988,50", "maior_doador": "Direção Nacional - PP R$ 970.000,00"},
+  {"nome": "RODRIGO FARIAS", "partido": "PSB", "votos": 79569, "numero": "40123", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_rodrigo_farias.jpg", "despesas": 283517.9, "custo_voto": 3.563170329899835, "maior_despesa": "adesivos R$ 99.941,00", "maior_doador": "Direção Nacional - PSB R$ 100.000,00"},
+  {"nome": "ROMERINHO JATOBÁ", "partido": "PSB", "votos": 61415, "numero": "40555", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_romerinho_jatoba.jpg", "despesas": 598164.3, "custo_voto": 9.739710168525605, "maior_despesa": "adesivos R$ 196.571,00", "maior_doador": "Direção Nacional - PSB R$ 350.000,00"},
+  {"nome": "SEBASTIÃO OLIVEIRA", "partido": "AVANTE", "votos": 40882, "numero": "70123", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_sebastiao_oliveira.jpg", "despesas": 624920.85, "custo_voto": 15.285965706178758, "maior_despesa": "materiais impressos R$ 187.342,50", "maior_doador": "Direção Nacional - AVANTE R$ 500.000,00"},
+  {"nome": "SILENO", "partido": "PSB", "votos": 60546, "numero": "40040", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_sileno.jpg", "despesas": 418215.0, "custo_voto": 6.907392726191656, "maior_despesa": "militância e mobilização de rua R$ 264.100,00", "maior_doador": "Direção Nacional e FELIPE AUGUSTO LYRA CARRERAS PSB R$ 100.000,00"},
+  {"nome": "VINI CASTELLO", "partido": "PCDOB", "votos": 49899, "numero": "65013", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_vini_castello.jpg", "despesas": 329999.31, "custo_voto": 6.613345157217579, "maior_despesa": "materiais impressos R$ 96.575,00", "maior_doador": "Direção Nacional - PCDOB R$ 330.000,00"},
+  {"nome": "WANDERSON FLORENCIO", "partido": "PODE", "votos": 34556, "numero": "20555", "situacao": "Eleito por QP", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_wanderson_florencio.jpg", "despesas": 554552.52, "custo_voto": 16.04793726125709, "maior_despesa": "materiais impressos R$ 253.235,65", "maior_doador": "Direção Estadual/Distrital - PODE - PERNAMBUCO R$ 150.000,00"},
+  {"nome": "ZÉ DE IRMÃ TECA", "partido": "PSD", "votos": 43679, "numero": "55333", "situacao": "Eleito por média", "foto": "https://jamildo.com/media/uploads/deputados-estaduais-2027/deputado_estadual_-_ze_de_irma_teca.jpg", "despesas": 317143.74, "custo_voto": 7.260782984958447, "maior_despesa": "militância e mobilização de rua R$ 105.600,00", "maior_doador": "Direção Nacional - PSD R$ 100.000,00"}
+];
+
+/* CORES PARTIDÁRIAS OFICIAIS */
+const CORES_PARTIDOS = {
+  'PP': '#0a4275',
+  'PL': '#1c355e',
+  'PSD': '#ff8000',
+  'PSB': '#ffcb05',
+  'PT': '#cc0000',
+  'PODE': '#1bb698',
+  'UNIÃO': '#00a4e4',
+  'MDB': '#009540',
+  'PV': '#2e7d32',
+  'REPUBLICANOS': '#1b4079',
+  'NOVO': '#ff6600',
+  'AVANTE': '#0099cc',
+  'PCDOB': '#b71c1c'
+};
+
+const corPartido = sigla => CORES_PARTIDOS[sigla.toUpperCase()] || '#3d8bff';
+
+/* FUNÇÕES DE FORMATAÇÃO */
+const brl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const ini = nome => String(nome || '').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+
+/* ESTADO DA APLICAÇÃO */
+let listaFiltrada = [...DADOS];
+let visaoAtual = 'cards';
+const MAX_GASTO = Math.max(...DADOS.map(d => d.despesas));
+
+/* INICIALIZAÇÃO */
+function init() {
+  popularSelectPartidos();
+  aplicarFiltros();
+
+  document.getElementById('filtro-busca').addEventListener('input', aplicarFiltros);
+  document.getElementById('filtro-partido').addEventListener('change', aplicarFiltros);
+  document.getElementById('filtro-faixa').addEventListener('change', aplicarFiltros);
+  document.getElementById('ordenacao').addEventListener('change', aplicarFiltros);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharGaveta();
+  });
+}
+
+function popularSelectPartidos() {
+  const partidos = [...new Set(DADOS.map(d => d.partido))].sort();
+  const sel = document.getElementById('filtro-partido');
+  partidos.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    sel.appendChild(opt);
+  });
+}
+
+function aplicarFiltros() {
+  const q = norm(document.getElementById('filtro-busca').value).trim();
+  const partidoSel = document.getElementById('filtro-partido').value;
+  const faixaSel = document.getElementById('filtro-faixa').value;
+  const ord = document.getElementById('ordenacao').value;
+
+  listaFiltrada = DADOS.filter(d => {
+    if (partidoSel && d.partido !== partidoSel) return false;
+
+    if (faixaSel === '1M' && d.despesas < 1000000) return false;
+    if (faixaSel === '500K-1M' && (d.despesas < 500000 || d.despesas >= 1000000)) return false;
+    if (faixaSel === 'ATE500K' && d.despesas >= 500000) return false;
+
+    if (q) {
+      const alvo = norm(`${d.nome} ${d.partido} ${d.numero} ${d.maior_despesa} ${d.maior_doador}`);
+      if (!alvo.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (ord === 'despesa-desc') listaFiltrada.sort((a, b) => b.despesas - a.despesas);
+  else if (ord === 'despesa-asc') listaFiltrada.sort((a, b) => a.despesas - b.despesas);
+  else if (ord === 'custo-desc') listaFiltrada.sort((a, b) => b.custo_voto - a.custo_voto);
+  else if (ord === 'custo-asc') listaFiltrada.sort((a, b) => a.custo_voto - b.custo_voto);
+  else if (ord === 'votos-desc') listaFiltrada.sort((a, b) => b.votos - a.votos);
+  else if (ord === 'nome-asc') listaFiltrada.sort((a, b) => a.nome.localeCompare(b.nome));
+
+  document.getElementById('label-contagem').textContent = `${listaFiltrada.length} de ${DADOS.length} deputados`;
+
+  renderizar();
+}
+
+function renderizar() {
+  if (visaoAtual === 'cards') renderizarCards();
+  else renderizarTabela();
+}
+
+function mudarVisao(modo) {
+  visaoAtual = modo;
+  document.getElementById('btn-view-cards').classList.toggle('ativo', modo === 'cards');
+  document.getElementById('btn-view-tabela').classList.toggle('ativo', modo === 'tabela');
+  document.getElementById('cards-grid').style.display = modo === 'cards' ? 'grid' : 'none';
+  document.getElementById('tabela-wrap').classList.toggle('visivel', modo === 'tabela');
+  renderizar();
+}
+
+function renderizarCards() {
+  const grid = document.getElementById('cards-grid');
+  if (!listaFiltrada.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--suave);">Nenhum deputado encontrado para os filtros selecionados.</div>';
+    return;
+  }
+
+  grid.innerHTML = listaFiltrada.map(d => {
+    const pct = Math.min(100, Math.round((d.despesas / MAX_GASTO) * 100));
+    const corP = corPartido(d.partido);
+    return `
+      <article class="dep-card" onclick="abrirGaveta('${d.nome}')">
+        <div class="card-header">
+          <div class="foto-wrapper" style="--borda-cor:${corP}">
+            <span class="foto-fallback">${ini(d.nome)}</span>
+            <img src="${d.foto}" alt="${d.nome}" loading="lazy" referrerpolicy="no-referrer" onload="this.previousElementSibling.style.display='none';" onerror="this.remove();">
+          </div>
+          <div class="dep-info">
+            <h2 class="dep-nome" title="${d.nome}">${d.nome}</h2>
+            <div class="dep-badges">
+              <span class="badge-partido" style="--p-cor:${corP}">${d.partido}</span>
+              <span class="badge-numero">${d.numero}</span>
+              <span class="badge-situacao">${d.situacao}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-dinheiro">
+          <div class="din-linha1">
+            <span>Despesas Totais</span>
+            <strong>${brl(d.despesas)}</strong>
+          </div>
+          <div class="trilho-gasto"><i style="width:${pct}%"></i></div>
+          <div class="din-linha2">
+            <span>Votação: <b>${d.votos.toLocaleString('pt-BR')} votos</b></span>
+            <span>Custo/voto: <b style="color:var(--verde)">R$ ${d.custo_voto.toFixed(2)}</b></span>
+          </div>
+        </div>
+
+        <div class="card-destaques">
+          <div class="destaque-item">
+            <span class="rotulo">🏷️ Maior gasto:</span>
+            <span class="valor" title="${d.maior_despesa}">${d.maior_despesa}</span>
+          </div>
+          <div class="destaque-item">
+            <span class="rotulo">🏛️ Doador:</span>
+            <span class="valor" title="${d.maior_doador}">${d.maior_doador}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderizarTabela() {
+  const corpo = document.getElementById('tabela-corpo');
+  if (!listaFiltrada.length) {
+    corpo.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--suave);">Nenhum resultado.</td></tr>';
+    return;
+  }
+
+  corpo.innerHTML = listaFiltrada.map(d => `
+    <tr onclick="abrirGaveta('${d.nome}')">
+      <td>
+        <div class="td-dep">
+          <img src="${d.foto}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+          <b>${d.nome}</b>
+        </div>
+      </td>
+      <td><span class="badge-partido" style="--p-cor:${corPartido(d.partido)}">${d.partido}</span></td>
+      <td style="font-family:var(--mono)">${d.votos.toLocaleString('pt-BR')}</td>
+      <td style="font-family:var(--disp); font-weight:800; color:var(--laranja2)">${brl(d.despesas)}</td>
+      <td style="font-family:var(--mono); color:var(--verde); white-space:nowrap;">R$ ${d.custo_voto.toFixed(2)}</td>
+      <td style="max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${d.maior_despesa}</td>
+      <td style="max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${d.maior_doador}</td>
+    </tr>
+  `).join('');
+}
+
+function abrirGaveta(nome) {
+  const dep = DADOS.find(d => d.nome === nome);
+  if (!dep) return;
+
+  const corP = corPartido(dep.partido);
+  const pct = Math.min(100, Math.round((dep.despesas / MAX_GASTO) * 100));
+
+  document.getElementById('gaveta-conteudo').innerHTML = `
+    <div class="gav-perfil">
+      <div class="gav-foto">
+        <img src="${dep.foto}" alt="${dep.nome}" referrerpolicy="no-referrer" onerror="this.src=''">
+      </div>
+      <div>
+        <h2 style="font-family:var(--disp); font-size:1.2rem; line-height:1.2;">${dep.nome}</h2>
+        <div style="display:flex; gap:6px; align-items:center; margin-top:5px;">
+          <span class="badge-partido" style="--p-cor:${corP}">${dep.partido}</span>
+          <span class="badge-numero">${dep.numero}</span>
+          <span class="badge-situacao">${dep.situacao}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gav-metricas-grid">
+      <div class="gav-box">
+        <span>Despesas de Campanha</span>
+        <strong style="color:var(--laranja2)">${brl(dep.despesas)}</strong>
+      </div>
+      <div class="gav-box">
+        <span>Votação em Urnas</span>
+        <strong>${dep.votos.toLocaleString('pt-BR')} votos</strong>
+      </div>
+      <div class="gav-box">
+        <span>Custo por Voto</span>
+        <strong style="color:var(--verde)">R$ ${dep.custo_voto.toFixed(2)}</strong>
+      </div>
+      <div class="gav-box">
+        <span>Posição no Ranking</span>
+        <strong>${DADOS.slice().sort((a,b)=>b.despesas-a.despesas).findIndex(x=>x.nome===dep.nome)+1}º de 49</strong>
+      </div>
+    </div>
+
+    <div>
+      <div class="gav-secao-titulo">Volume do Gasto Relativo</div>
+      <div class="trilho-gasto" style="height:8px"><i style="width:${pct}%"></i></div>
+      <small style="color:var(--suave); font-size:0.7rem;">Representa ${pct}% do maior gasto registrado na eleição (Kaio Maniçoba: R$ 1,27 mi)</small>
+    </div>
+
+    <div>
+      <div class="gav-secao-titulo">🏷️ Maior Despesa Declarada</div>
+      <div class="gav-destaque-box" style="border-left: 3px solid var(--laranja);">
+        <b>${dep.maior_despesa}</b>
+      </div>
+    </div>
+
+    <div>
+      <div class="gav-secao-titulo">🏛️ Principal Doador da Campanha</div>
+      <div class="gav-destaque-box" style="border-left: 3px solid var(--azulvivo);">
+        <b>${dep.maior_doador}</b>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backdrop').classList.add('ativo');
+  document.getElementById('gaveta').classList.add('ativo');
+}
+
+function fecharGaveta() {
+  document.getElementById('backdrop').classList.remove('ativo');
+  document.getElementById('gaveta').classList.remove('ativo');
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
